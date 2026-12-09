@@ -33,7 +33,7 @@ class ContactsPage(BasePage):
         return element.is_displayed()
 
     def open_contact_details(self, phone):
-        locator = (By.XPATH, f"//div[text()='{phone}']")
+        locator = (By.XPATH, f"//h3[text()='{phone}']/..")
         self.click(locator)
 
     def open_edit_mode(self):
