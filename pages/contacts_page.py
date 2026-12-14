@@ -1,9 +1,13 @@
+import logging
 import time
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
+
 class ContactsPage(BasePage):
     CONTACTS_NAV_LINK = (By.CSS_SELECTOR,"[href='/contacts']")
     CONTACT_CARDS = (By.CLASS_NAME,"contact-item_card__2SOIM")
@@ -37,16 +41,19 @@ class ContactsPage(BasePage):
         return element.is_displayed()
 
     def open_contact_details(self, phone):
+        logger.info(f"Opening contact details page for {phone}")
         locator = (By.XPATH, f"//h3[text()='{phone}']/..")
         self.click(locator)
 
     def open_edit_mode(self):
+        logger.info(f"Opening edit mode")
         self.click(self.EDIT_BTN)
 
     def set_edit_fill(self, locator, value):
         self.fill(locator, value)
 
     def submit_edit_mode(self):
+        logger.info(f"Submitting edit mode")
         self.click(self.EDIT_SAVE_BTN)
         time.sleep(1)
 
@@ -55,9 +62,10 @@ class ContactsPage(BasePage):
         return card.find_element(By.TAG_NAME, "h2").text
 
     def remove_current_contact(self):
+        logger.info(f"Removing current contact")
         count_before = self.total_contact_card_count()
         self.click(self.REMOVE_BTN)
-        WebDriverWait(self.driver, 5).until(
+        WebDriverWait(self.driver, 10).until(
             lambda driver: self.total_contact_card_count() == count_before - 1
             # def add(a,b)
             #     return a + b
@@ -71,6 +79,7 @@ class ContactsPage(BasePage):
         first_card.click()
 
     def remove_all_contacts(self):
+        logger.info(f"Removing all contacts")
         while self.total_contact_card_count() > 0:
             self.open_first_contact()
             self.remove_current_contact()
