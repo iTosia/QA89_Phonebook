@@ -12,6 +12,7 @@ class LoginPage(BasePage):
     EMAIL_INPUT = (By.CSS_SELECTOR,"input[name='email']")
     PASSWORD_INPUT = (By.CSS_SELECTOR,"input[name='password']")
     LOGIN_BTN = (By.XPATH,"//button[text()='Login']")
+    # LOGIN_BTN = (By.XPATH,"//button[text()='login']") # для логгинга ошибки и скриншота в папку
     SIGN_OUT_BTN = (By.XPATH, "//button[text()='Sign Out']")
 
     def open_login_form(self):

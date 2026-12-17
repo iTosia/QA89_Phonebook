@@ -1,7 +1,8 @@
+from pathlib import Path
 import pytest
 from selenium import webdriver
 import logging
-import datetime
+from datetime import datetime
 import re
 from selenium.webdriver.support.event_firing_webdriver import EventFiringWebDriver
 from models.contact import Contact
@@ -15,6 +16,7 @@ from utils.selenium_listener import SeleniumEventListener
 
 configure_logger()
 logger = logging.getLogger(__name__)
+SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
 @pytest.fixture(scope="function")
 def driver():

@@ -2,6 +2,9 @@
 .idea/
 .vscode/
 
+logs/
+screenshots/
+
 # Virtual environments
 .venv/
 venv/
